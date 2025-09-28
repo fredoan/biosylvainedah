@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><script src="https://static.readdy.ai/static/e.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sylvain EDAH - Gestionnaire Comptable et Homme Politique</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>tailwind.config={theme:{extend:{colors:{primary:'#1e3a8a',secondary:'#d4af37'},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <style>
+        :where([class^="ri-"])::before { content: "\f3c2"; }
+        body { font-family: 'Inter', sans-serif; }
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.9) 0%, rgba(30, 58, 138, 0.7) 100%),
+                        url('d.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .skill-bar {
+            transition: width 2s ease-in-out;
+        }
+        .gallery-image {
+            transition: transform 0.3s ease;
+        }
+        .gallery-image:hover {
+            transform: scale(1.05);
+        }
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+        }
+        .lightbox-content {
+            margin: auto;
+            display: block;
+            width: 80%;
+            max-width: 700px;
+            max-height: 80%;
+            object-fit: contain;
+        }
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #d4af37;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <header class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="text-2xl font-bold text-primary">
+                    Sylvain EDAH
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#accueil" class="nav-link text-gray-700 hover:text-primary font-medium">Accueil</a>
+                    <a href="#biographie" class="nav-link text-gray-700 hover:text-primary font-medium">Biographie</a>
+                    <a href="#parcours" class="nav-link text-gray-700 hover:text-primary font-medium">Parcours</a>
+                    <a href="#programme" class="nav-link text-gray-700 hover:text-primary font-medium">Programme</a>
+                    <a href="#galerie" class="nav-link text-gray-700 hover:text-primary font-medium">Galerie</a>
+                    <a href="#contact" class="nav-link text-gray-700 hover:text-primary font-medium">Contact</a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden w-6 h-6 flex items-center justify-center">
+                    <i class="ri-menu-line text-xl text-primary"></i>
+                </button>
+            </div>
+            <div id="mobile-menu" class="md:hidden hidden mt-4 pb-4">
+                <a href="#accueil" class="block py-2 text-gray-700 hover:text-primary">Accueil</a>
+                <a href="#biographie" class="block py-2 text-gray-700 hover:text-primary">Biographie</a>
+                <a href="#parcours" class="block py-2 text-gray-700 hover:text-primary">Parcours</a>
+                <a href="#programme" class="block py-2 text-gray-700 hover:text-primary">Programme</a>
+                <a href="#galerie" class="block py-2 text-gray-700 hover:text-primary">Galerie</a>
+                <a href="#contact" class="block py-2 text-gray-700 hover:text-primary">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="accueil" class="hero-bg min-h-screen flex items-center pt-20">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col lg:flex-row items-center">
+                    <div class="lg:w-1/2 text-white mb-10 lg:mb-0">
+                        <h1 class="text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+                            Sylvain <span class="text-secondary">EDAH</span>
+                        </h1>
+                        <p class="text-xl lg:text-2xl mb-8 opacity-90">
+                            Gestionnaire Comptable & Homme Politique
+                        </p>
+                        <p class="text-lg mb-10 opacity-80 max-w-lg">
+                            "Pour une gouvernance transparente et un développement inclusif au service de tous"
+                        </p>
+                        <a href="#biographie" class="bg-secondary hover:bg-yellow-600 text-primary px-8 py-4 !rounded-button font-semibold text-lg transition-colors duration-300 inline-block whitespace-nowrap">
+                            Découvrir son parcours
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="biographie" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="text-4xl font-bold text-center text-primary mb-16">Biographie & Engagement</h2>
+                    <div class="grid md:grid-cols-2 gap-12 items-center">
+                        <div>
+                            <img src="a.jpg" alt="Sylvain EDAH"
+                                 alt="Portrait de Sylvain EDAH" class="w-full rounded-lg shadow-lg object-cover object-top">
+                        </div>
+                        <div class="space-y-6">
+                            <p class="text-lg text-gray-700 leading-relaxed">
+                                Né vers 1990 à Lalo-Koutimey, <strong>Sylvain EDAH</strong> est un gestionnaire comptable expérimenté et un homme politique engagé pour le développement de sa communauté.
+                            </p>
+                            <p class="text-lg text-gray-700 leading-relaxed">
+                                Marié et père de deux enfants, il exerce actuellement en tant que comptable à la <strong>CBT (Compagnie  Béninoise des Textiles)</strong> et est diplômé de <strong>HEC Dakar</strong> avec une spécialisation en Banque-Finance-Assurance-Comptabilité.
+                            </p>
+                            <p class="text-lg text-gray-700 leading-relaxed">
+                                Son engagement politique se fonde sur des valeurs de <strong>transparence</strong>, d'<strong>inclusion économique</strong> et de <strong>développement durable</strong>. Il œuvre pour une gouvernance responsable qui place le citoyen au cœur des décisions politiques.
+                            </p>
+                            <div class="bg-gray-50 p-6 rounded-lg">
+                                <h3 class="font-semibold text-primary mb-3">Valeurs fondamentales</h3>
+                                <ul class="space-y-2">
+                                    <li class="flex items-center"><i class="ri-check-line text-secondary mr-2"></i> Transparence budgétaire</li>
+                                    <li class="flex items-center"><i class="ri-check-line text-secondary mr-2"></i> Inclusion économique</li>
+                                    <li class="flex items-center"><i class="ri-check-line text-secondary mr-2"></i> Développement participatif</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="parcours" class="py-20 bg-gray-50">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-bold text-center text-primary mb-16">Parcours Professionnel</h2>
+                <div class="max-w-4xl mx-auto">
+                    <div class="space-y-8">
+                        <div class="bg-white p-8 rounded-lg shadow-md border-l-4 border-primary">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 flex items-center justify-center bg-primary text-white rounded-full flex-shrink-0">
+                                    <i class="ri-building-line text-xl"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="text-xl font-semibold text-primary mb-2">Comptable - CBT (Compagnie  Béninoise des Textiles)</h3>
+                                    <p class="text-secondary font-medium mb-3">2021 - Présent</p>
+                                    <p class="text-gray-700">Gestion comptable et financière de la coopérative, supervision des opérations budgétaires, contrôle des flux financiers et reporting aux instances dirigeantes.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-8 rounded-lg shadow-md border-l-4 border-secondary">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 flex items-center justify-center bg-secondary text-primary rounded-full flex-shrink-0">
+                                    <i class="ri-briefcase-line text-xl"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="text-xl font-semibold text-primary mb-2">Comptable - H4 SARL</h3>
+                                    <p class="text-secondary font-medium mb-3">2018 - 2020</p>
+                                    <p class="text-gray-700">Responsable de la comptabilité générale, établissement des états financiers, gestion fiscale et accompagnement dans les décisions stratégiques de l'entreprise.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-8 rounded-lg shadow-md border-l-4 border-gray-400">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 flex items-center justify-center bg-gray-400 text-white rounded-full flex-shrink-0">
+                                    <i class="ri-hotel-line text-xl"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="text-xl font-semibold text-primary mb-2">Comptable - Hôtel Océane Plus</h3>
+                                    <p class="text-secondary font-medium mb-3">2017 - 2018</p>
+                                    <p class="text-gray-700">Gestion comptable du secteur hôtelier, suivi des revenus et charges, optimisation des processus financiers et contrôle de gestion.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-bold text-center text-primary mb-16">Formation & Compétences</h2>
+                <div class="max-w-6xl mx-auto">
+                    <div class="grid md:grid-cols-2 gap-12">
+                        <div>
+                            <h3 class="text-2xl font-semibold text-primary mb-8">Formation Académique</h3>
+                            <div class="space-y-6">
+                                <div class="bg-gray-50 p-6 rounded-lg">
+                                    <div class="flex items-center mb-3">
+                                        <div class="w-8 h-8 flex items-center justify-center bg-primary text-white rounded-full mr-3">
+                                            <i class="ri-graduation-cap-line"></i>
+                                        </div>
+                                        <h4 class="font-semibold text-primary">Master Banque-Finance-Assurance-Comptabilité</h4>
+                                    </div>
+                                    <p class="text-gray-600">HEC Dakar - École de Commerce et de Gestion</p>
+                                </div>
+                                <div class="bg-gray-50 p-6 rounded-lg">
+                                    <div class="flex items-center mb-3">
+                                        <div class="w-8 h-8 flex items-center justify-center bg-secondary text-primary rounded-full mr-3">
+                                            <i class="ri-book-line"></i>
+                                        </div>
+                                        <h4 class="font-semibold text-primary">Licence Finance & Contrôle de Gestion</h4>
+                                    </div>
+                                    <p class="text-gray-600">HEC Dakar - École de Commerce et de Gestion</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-semibold text-primary mb-8">Compétences Professionnelles</h3>
+                            <div class="space-y-6">
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <span class="font-medium text-gray-700">Comptabilité Générale</span>
+                                        <span class="text-primary font-semibold">95%</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-3">
+                                        <div class="skill-bar bg-primary h-3 rounded-full" style="width: 95%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <span class="font-medium text-gray-700">Fiscalité</span>
+                                        <span class="text-primary font-semibold">90%</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-3">
+                                        <div class="skill-bar bg-secondary h-3 rounded-full" style="width: 90%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <span class="font-medium text-gray-700">Audit & Contrôle</span>
+                                        <span class="text-primary font-semibold">85%</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-3">
+                                        <div class="skill-bar bg-primary h-3 rounded-full" style="width: 85%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <span class="font-medium text-gray-700">Excel Avancé</span>
+                                        <span class="text-primary font-semibold">92%</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-3">
+                                        <div class="skill-bar bg-secondary h-3 rounded-full" style="width: 92%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="programme" class="py-20 bg-gray-50">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-bold text-center text-primary mb-16">Programme & Priorités</h2>
+                <div class="max-w-6xl mx-auto">
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <div class="bg-white p-8 rounded-lg shadow-md text-center hover:shadow-lg transition-shadow">
+                            <div class="w-16 h-16 flex items-center justify-center bg-primary text-white rounded-full mx-auto mb-6">
+                                <i class="ri-government-line text-2xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-primary mb-4">Gouvernance</h3>
+                            <ul class="text-gray-600 space-y-2 text-left">
+                                <li>• Transparence budgétaire</li>
+                                <li>• Formation des élus</li>
+                                <li>• Participation citoyenne</li>
+                                <li>• Contrôle démocratique</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-8 rounded-lg shadow-md text-center hover:shadow-lg transition-shadow">
+                            <div class="w-16 h-16 flex items-center justify-center bg-secondary text-primary rounded-full mx-auto mb-6">
+                                <i class="ri-school-line text-2xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-primary mb-4">Éducation</h3>
+                            <ul class="text-gray-600 space-y-2 text-left">
+                                <li>• Infrastructures scolaires</li>
+                                <li>• Bourses d'études</li>
+                                <li>• Formation professionnelle</li>
+                                <li>• Alphabétisation adulte</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-8 rounded-lg shadow-md text-center hover:shadow-lg transition-shadow">
+                            <div class="w-16 h-16 flex items-center justify-center bg-primary text-white rounded-full mx-auto mb-6">
+                                <i class="ri-store-line text-2xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-primary mb-4">Économie Locale</h3>
+                            <ul class="text-gray-600 space-y-2 text-left">
+                                <li>• Soutien aux PME</li>
+                                <li>• Micro-crédit accessible</li>
+                                <li>• Marchés modernes</li>
+                                <li>• Coopératives agricoles</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-8 rounded-lg shadow-md text-center hover:shadow-lg transition-shadow">
+                            <div class="w-16 h-16 flex items-center justify-center bg-secondary text-primary rounded-full mx-auto mb-6">
+                                <i class="ri-heart-pulse-line text-2xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-primary mb-4">Santé</h3>
+                            <ul class="text-gray-600 space-y-2 text-left">
+                                <li>• Centres de santé</li>
+                                <li>• Prévention sanitaire</li>
+                                <li>• Assurance maladie</li>
+                                <li>• Médecine de proximité</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="galerie" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-bold text-center text-primary mb-16">Galerie Photos</h2>
+                <div class="max-w-6xl mx-auto">
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="group cursor-pointer">
+                            <img src="e.jpg" alt="Sylvain EDAH"
+                                 alt="Portrait officiel" class="gallery-image w-full h-64 object-cover object-top rounded-lg shadow-md" onclick="openLightbox(this)">
+                            <p class="text-center text-gray-600 mt-2 text-sm">Portrait officiel</p>
+                        </div>
+                        <div class="group cursor-pointer">
+                            <img src="f.jpg" alt="Sylvain EDAH"
+                                 alt="Toujours pensif" class="gallery-image w-full h-64 object-cover object-top rounded-lg shadow-md" onclick="openLightbox(this)">
+                            <p class="text-center text-gray-600 mt-2 text-sm">Toujours pensif</p>
+                        </div>
+                        <div class="group cursor-pointer">
+                            <img src="d.jpg" alt="Sylvain EDAH"
+                                 alt="Toujours humble" class="gallery-image w-full h-64 object-cover object-top rounded-lg shadow-md" onclick="openLightbox(this)">
+                            <p class="text-center text-gray-600 mt-2 text-sm">Toujours humble</p>
+                        </div>
+                        <div class="group cursor-pointer">
+                            <img src="bb.jpg" alt="Sylvain EDAH"
+                                 alt="Au bureau" class="gallery-image w-full h-64 object-cover object-top rounded-lg shadow-md" onclick="openLightbox(this)">
+                            <p class="text-center text-gray-600 mt-2 text-sm">Au bureau</p>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-20 bg-gray-50">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-bold text-center text-primary mb-16">Contact</h2>
+                <div class="max-w-4xl mx-auto">
+                    <div class="grid md:grid-cols-2 gap-12">
+                        <div>
+                            <h3 class="text-2xl font-semibold text-primary mb-8">Restons en Contact</h3>
+                            <div class="space-y-6">
+                                <div class="flex items-center">
+                                    <div class="w-12 h-12 flex items-center justify-center bg-primary text-white rounded-full mr-4">
+                                        <i class="ri-phone-line text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium text-gray-700">Téléphone</p>
+                                        <p class="text-primary">+229 01 97 99 41 00</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-12 h-12 flex items-center justify-center bg-secondary text-primary rounded-full mr-4">
+                                        <i class="ri-mail-line text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium text-gray-700">Email</p>
+                                        <p class="text-primary">sylvainedah86@gmail.com</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-12 h-12 flex items-center justify-center bg-primary text-white rounded-full mr-4">
+                                        <i class="ri-map-pin-line text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium text-gray-700">Localisation</p>
+                                        <p class="text-primary">Lalo-Koutimey, Bénin</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <form class="bg-white p-8 rounded-lg shadow-md">
+                                <div class="mb-6">
+                                    <label for="nom" class="block text-gray-700 font-medium mb-2">Nom complet</label>
+                                    <input type="text" id="nom" name="nom" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary text-sm" placeholder="Votre nom complet">
+                                </div>
+                                <div class="mb-6">
+                                    <label for="email" class="block text-gray-700 font-medium mb-2">Email</label>
+                                    <input type="email" id="email" name="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary text-sm" placeholder="votre@email.com">
+                                </div>
+                                <div class="mb-6">
+                                    <label for="message" class="block text-gray-700 font-medium mb-2">Message</label>
+                                    <textarea id="message" name="message" rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary text-sm resize-none" placeholder="Votre message..."></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-primary hover:bg-blue-800 text-white py-3 !rounded-button font-semibold transition-colors duration-300 whitespace-nowrap">
+                                    Envoyer le message
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-primary text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2025 — Sylvain EDAH. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <div id="lightbox" class="lightbox">
+        <span class="close">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+    </div>
+
+    <script id="mobile-menu-script">
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+        });
+    </script>
+
+    <script id="smooth-scroll-script">
+        document.addEventListener('DOMContentLoaded', function() {
+            const links = document.querySelectorAll('a[href^="#"]');
+            
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        const offsetTop = targetElement.offsetTop - 80;
+                        window.scrollTo({
+                            top: offsetTop,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+
+    <script id="lightbox-script">
+        function openLightbox(img) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            lightbox.style.display = 'block';
+            lightboxImg.src = img.src;
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const lightbox = document.getElementById('lightbox');
+            const closeBtn = document.querySelector('.close');
+            
+            closeBtn.addEventListener('click', function() {
+                lightbox.style.display = 'none';
+            });
+            
+            lightbox.addEventListener('click', function(e) {
+                if (e.target === lightbox) {
+                    lightbox.style.display = 'none';
+                }
+            });
+        });
+    </script>
+
+    <script id="form-handler-script">
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.querySelector('form');
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const nom = document.getElementById('nom').value;
+                const email = document.getElementById('email').value;
+                const message = document.getElementById('message').value;
+                
+                if (nom && email && message) {
+                    alert('Merci pour votre message ! Nous vous répondrons dans les plus brefs délais.');
+                    form.reset();
+                } else {
+                    alert('Veuillez remplir tous les champs du formulaire.');
+                }
+            });
+        });
+    </script>
+<script>
+    !function (t, e) { var o, n, p, r; e.__SV || (window.posthog = e, e._i = [], e.init = function (i, s, a) { function g(t, e) { var o = e.split("."); 2 == o.length && (t = t[o[0]], e = o[1]), t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))) } } (p = t.createElement("script")).type = "text/javascript", p.crossOrigin = "anonymous", p.async = !0, p.src = s.api_host.replace(".i.posthog.com", "-assets.i.posthog.com") + "/static/array.js", (r = t.getElementsByTagName("script")[0]).parentNode.insertBefore(p, r); var u = e; for (void 0 !== a ? u = e[a] = [] : a = "posthog", u.people = u.people || [], u.toString = function (t) { var e = "posthog"; return "posthog" !== a && (e += "." + a), t || (e += " (stub)"), e }, u.people.toString = function () { return u.toString(1) + ".people (stub)" }, o = "init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "), n = 0; n < o.length; n++)g(u, o[n]); e._i.push([i, s, a]) }, e.__SV = 1) }(document, window.posthog || []);
+    posthog.init('phc_t9tkQZJiyi2ps9zUYm8TDsL6qXo4YmZx0Ot5rBlAlEd', {
+        api_host: 'https://us.i.posthog.com',
+        autocapture: false,
+        capture_pageview: false,
+        capture_pageleave: false,
+        capture_performance: {
+            web_vitals: false,
+        },
+        rageclick: false,
+    })
+    window.shareKey = 'hUuzlDsvKB_N3HOFNwe_GA';
+    window.host = 'readdy.ai';
+</script>
+<script src="https://static.readdy.ai/static/share.js"></script></body>
+</html>
